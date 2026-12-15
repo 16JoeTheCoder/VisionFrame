@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vf-core",
+    "crates/vf-capture",
+    "crates/vf-media",
+    "crates/vf-extract",
+    "crates/vf-server",
+    "crates/vf-cli",
+    "crates/vf-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["JoeTheCoder <16JoeCoder@users.noreply.github.com>"]
+repository = "https://github.com/16JoeCoder/VisionFrame"
+
+[workspace.dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+image-webp = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs", "signal"] }
+vf-core = { path = "crates/vf-core" }
+vf-capture = { path = "crates/vf-capture" }
+vf-media = { path = "crates/vf-media" }
+vf-extract = { path = "crates/vf-extract" }
+vf-server = { path = "crates/vf-server" }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true

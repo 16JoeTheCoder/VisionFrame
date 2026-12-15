@@ -1,0 +1,15 @@
+# cargo-dist configuration for the pure-Rust VisionFrame workspace.
+# `dist init` / `dist build` use this; .github/workflows/release.yml packages the
+# Linux AppImage (appimagetool on ubuntu-22.04) and Windows crt-static .exe (windows-latest).
+[dist]
+cargo-dist-version = "0.34.0"
+ci = "github"
+installers = ["shell", "powershell"]
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+]
+packages = ["vf-app", "vf-cli"]
+msvc-crt-static = true
+dispatch-releases = true
+allow-dirty = ["ci"]
