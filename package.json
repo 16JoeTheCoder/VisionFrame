@@ -1,0 +1,52 @@
+{
+  "name": "visionframe",
+  "version": "0.1.0",
+  "description": "Studio-grade desktop screen recorder and AI-ready auto-converter for Windows and Linux.",
+  "main": "./out/main/index.js",
+  "author": {
+    "name": "JoeTheCoder",
+    "email": "16JoeTheCoder@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/16JoeTheCoder/VisionFrame",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/16JoeTheCoder/VisionFrame.git"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "build": "npm run typecheck && electron-vite build",
+    "verify:ffmpeg": "node scripts/verify-ffmpeg.mjs",
+    "release": "npm run build && electron-builder --publish always"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "semver": "^7.7.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/semver": "^7.8.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-react": "^1.91.0",
+    "postcss": "^8.5.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}
